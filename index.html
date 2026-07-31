@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="個人品牌網站 - 繪本、畫作與攝影作品集。深海藍極簡現代風格，展現獨特藝術創作與設計思維。">
+  <meta name="theme-color" content="#231D64">
+  <title>個人品牌網站 | 繪本・畫作・攝影作品集</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Outfit:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ==========================================================================
+       1. 刷漆簡短小動畫與在線時間呈現 (Paint Brush Intro)
+       ========================================================================== -->
+  <div id="paintbrush-intro" aria-label="刷漆開場動畫">
+    <div class="paintbrush-mask"></div>
+    <div class="intro-content">
+      <h1 class="intro-title">BRAND PORTFOLIO</h1>
+      <p class="intro-timer"><i class="bi bi-clock me-2"></i>在線時間 <span id="live-timestamp">...</span></p>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       2. 頂部導覽列 (Navbar Header)
+       ========================================================================== -->
+  <header id="main-header" class="main-header">
+    <div class="nav-container">
+      <!-- 左上角選單按鈕 (buttonmenu.svg) -->
+      <button class="nav-icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNav"
+        aria-controls="offcanvasNav" title="展開導覽選單">
+        <img src="icon/buttonmenu.svg" alt="選單" width="24" height="24">
+      </button>
+
+      <!-- 右上角 Logo (logo.svg) 點擊可展開各平台Icon -->
+      <button class="brand-logo-btn" type="button" data-bs-toggle="modal" data-bs-target="#platformModal"
+        title="點擊展開社群平台">
+        <img src="icon/logo.svg" alt="品牌Logo" class="brand-logo-img">
+      </button>
+    </div>
+  </header>
+
+  <!-- 側邊抽屜選單 (Offcanvas Drawer) -->
+  <div class="offcanvas offcanvas-start custom-offcanvas" tabindex="-1" id="offcanvasNav"
+    aria-labelledby="offcanvasNavLabel">
+    <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+      <h5 class="offcanvas-title fw-bold" id="offcanvasNavLabel">導覽選單</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+      <nav class="nav flex-column gap-2 mt-2">
+        <a class="offcanvas-nav-link active" href="#reservation-section"><i
+            class="bi bi-calendar-check me-3"></i>預約時間</a>
+        <a class="offcanvas-nav-link" href="#portfolio-section"><i class="bi bi-grid-3x3-gap me-3"></i>作品展示</a>
+        <a class="offcanvas-nav-link" href="#about-section"><i class="bi bi-person-badge me-3"></i>自我簡述</a>
+        <a class="offcanvas-nav-link" href="#contact-section"><i class="bi bi-envelope-paper me-3"></i>聯絡管道</a>
+      </nav>
+      <div class="p-3 bg-dark bg-opacity-25 rounded border border-secondary border-opacity-25">
+        <p class="small text-muted mb-1">即時討論 / 創作諮詢</p>
+        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25"><i
+            class="bi bi-circle-fill me-1 small"></i>開放預約中</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 社群平台快捷 Modal (Platform Dropdown Modal) -->
+  <div class="modal fade" id="platformModal" tabindex="-1" aria-labelledby="platformModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content platform-modal-content">
+        <div class="modal-header border-bottom border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold" id="platformModalLabel"><i class="bi bi-share me-2 text-info"></i>創作者社群與平台
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small mb-3">歡迎追蹤與聯繫，探索更多作品幕後與創作靈感：</p>
+          <div class="d-grid gap-2">
+            <a href="https://instagram.com" target="_blank" class="platform-item">
+              <i class="bi bi-instagram text-danger"></i>
+              <div>
+                <div class="fw-bold">Instagram</div>
+                <div class="small text-muted">@artist_portfolio_tw</div>
+              </div>
+            </a>
+            <a href="https://behance.net" target="_blank" class="platform-item">
+              <i class="bi bi-behance text-primary"></i>
+              <div>
+                <div class="fw-bold">Behance</div>
+                <div class="small text-muted">behance.net/portfolio</div>
+              </div>
+            </a>
+            <a href="mailto:contact@artist.com" class="platform-item">
+              <i class="bi bi-envelope-at text-warning"></i>
+              <div>
+                <div class="fw-bold">Email 信箱</div>
+                <div class="small text-muted">contact@artist.com</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       3. 區塊一：可預約時間與討論時段 (Reservation Section)
+       ========================================================================== -->
+  <section id="reservation-section" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-7">
+          <div class="hero-badge">
+            <span class="live-dot"></span>
+            <span>AVAILABLE FOR BOOKING</span>
+          </div>
+          <h1 class="hero-title">探索繪本、畫作與攝影的深海視覺旅程</h1>
+          <p class="hero-subtitle">
+            歡迎來到我的個人品牌空間。這裡記錄著繪本敘事、繪畫肌理與攝影瞬息。如果您有展覽邀請、繪本插畫委託或作品購藏需求，歡迎線上挑選時段預約討論。
+          </p>
+        </div>
+
+        <div class="col-lg-5">
+          <!-- 預約時段互動卡片 -->
+          <div class="reservation-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="h5 fw-bold mb-0"><i class="bi bi-calendar3 me-2 text-info"></i>預約討論時間</h3>
+              <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25">線上 1-on-1</span>
+            </div>
+
+            <label for="booking-date" class="form-label small text-muted">選擇日期：</label>
+            <input type="date" id="booking-date" class="form-control bg-dark border-secondary text-white mb-3"
+              value="2026-07-25">
+
+            <p class="form-label small text-muted mb-2">點選時間區段：</p>
+            <div class="slot-picker">
+              <div class="slot-btn active" data-time="10:00 - 11:00">10:00 - 11:00</div>
+              <div class="slot-btn" data-time="14:00 - 15:00">14:00 - 15:00</div>
+              <div class="slot-btn" data-time="16:00 - 17:00">16:00 - 17:00</div>
+              <div class="slot-btn" data-time="20:00 - 21:00">20:00 - 21:00</div>
+            </div>
+
+            <button id="btn-confirm-booking" class="btn-book-primary">
+              <i class="bi bi-chat-heart me-1"></i> 預約討論時間
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 預約確認 Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content platform-modal-content">
+        <div class="modal-header border-bottom border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold"><i class="bi bi-check-circle text-success me-2"></i>確認預約時段</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>您已選擇預約討論時段：</p>
+          <div class="p-3 bg-info bg-opacity-10 border border-info border-opacity-25 rounded text-info fw-bold mb-3"
+            id="modal-selected-time">
+            2026-07-25 10:00 - 11:00
+          </div>
+          <div class="mb-3">
+            <label class="form-label small text-muted">您的姓名 / 稱呼：</label>
+            <input type="text" class="form-control bg-dark border-secondary text-white" placeholder="請輸入姓名">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small text-muted">聯絡 Email 或 電話：</label>
+            <input type="email" class="form-control bg-dark border-secondary text-white"
+              placeholder="example@email.com">
+          </div>
+        </div>
+        <div class="modal-footer border-top border-secondary border-opacity-25">
+          <button type="button" class="btn btn-outline-secondary text-white" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-info text-dark fw-bold"
+            onclick="alert('預約成功！我們將儘速與您聯繫。'); bootstrap.Modal.getInstance(document.getElementById('bookingModal')).hide();">發送預約請求</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       4. 區塊二：首頁／作品集展示 (Portfolio Showcase)
+       ========================================================================== -->
+  <section id="portfolio-section" class="portfolio-section">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-md-8">
+          <span class="section-tag">SELECTED WORKS</span>
+          <h2 class="section-heading">創作作品 Portfolio</h2>
+          <p class="text-muted">匯集繪本創作、原創畫作與攝影紀錄。點擊作品卡片可查看高解析細節與理念說明。</p>
+        </div>
+      </div>
+
+      <!-- 作品分類切換按鈕 (Filter Buttons) -->
+      <div class="portfolio-filters">
+        <button class="filter-btn active" data-filter="all">全部作品 (All)</button>
+        <button class="filter-btn" data-filter="series1"><i class="bi bi-journal-bookmark me-1"></i>系列一：繪本
+          (1-1~1-7)</button>
+        <button class="filter-btn" data-filter="series2"><i class="bi bi-palette me-1"></i>系列二：畫作 (2-1~2-8)</button>
+        <button class="filter-btn" data-filter="series3"><i class="bi bi-camera me-1"></i>系列三：攝影 (3-1)</button>
+      </div>
+
+      <!-- 作品動態 Grid 呈現區域 -->
+      <div id="portfolio-grid" class="portfolio-grid">
+        <!-- 由 js/main.js 動態渲染 1-1~1-7, 2-1~2-8, 3-1 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品放大燈箱 Modal (Lightbox Modal) -->
+  <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content lightbox-modal-content">
+        <div class="modal-header border-bottom border-secondary border-opacity-25 py-2">
+          <span id="lightbox-badge" class="card-category-badge mb-0">繪本作品</span>
+          <span id="lightbox-count" class="ms-auto text-muted small me-3">1 / 16</span>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <div class="col-lg-8">
+              <div class="lightbox-img-container">
+                <img id="lightbox-img" src="Portfolio/1-1.png" alt="作品放大圖">
+              </div>
+            </div>
+            <div class="col-lg-4 d-flex flex-column justify-content-between">
+              <div class="lightbox-details">
+                <h3 id="lightbox-title" class="h4 fw-bold mb-3 text-info">作品標題</h3>
+                <p id="lightbox-desc" class="text-muted small leading-relaxed">
+                  作品理念與創作細節簡述。
+                </p>
+                <hr class="border-secondary border-opacity-25 my-4">
+                <div class="mb-3">
+                  <div class="small text-muted mb-1"><i class="bi bi-info-circle me-1"></i>媒材 / 規格：</div>
+                  <div class="small fw-semibold">數位繪圖 / 高畫質輸出 / 原稿典藏</div>
+                </div>
+              </div>
+              <div class="p-3 border-top border-secondary border-opacity-25 d-flex justify-content-between">
+                <button id="btn-prev-art" class="btn btn-sm btn-outline-light"><i
+                    class="bi bi-chevron-left me-1"></i>上一張</button>
+                <button id="btn-next-art" class="btn btn-sm btn-outline-light">下一張<i
+                    class="bi bi-chevron-right ms-1"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       5. 區塊三：自我簡述與品牌理念 (About Us & Copywriting Components)
+       ========================================================================== -->
+  <section id="about-section" class="about-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <span class="section-tag">ABOUT US / PROFILE</span>
+          <h2 class="section-heading">自我簡述與創作理念</h2>
+          <p class="text-muted">視覺效果由立體簡約過渡至清晰平面，專注於傳達最純粹的色彩與故事力道。</p>
+        </div>
+      </div>
+
+      <!-- 創作者簡介區塊 (Artist Profile) -->
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-10 mx-auto">
+          <div class="copywriting-box">
+            <div class="copywriting-tag">ARTIST PROFILE</div>
+            <div class="artist-profile-card">
+              <div class="profile-avatar-frame">
+                <img src="icon/frame14.png" alt="創作者頭像" onerror="this.src='icon/frame13.png'">
+              </div>
+              <div>
+                <h3 class="copywriting-title">關於創作者 (About Creator)</h3>
+                <p class="copywriting-text">
+                  【此處留給創作者個人簡介文案】<br>
+                  我是繪本與視覺創作者。以深海藍為心靈的起點，透過畫筆與鏡頭紀錄世界微小的光芒。專長於故事繪本編繪、抽象壓克力繪畫以及城市人文攝影。相信好的作品能為觀者帶來內心的平靜與共鳴。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 留給文案的模組元件 (Pre-formatted Copywriting Components) -->
+      <div class="row gy-4">
+        <!-- 文案元件 1：品牌理念 -->
+        <div class="col-md-6">
+          <div class="copywriting-box h-100">
+            <div class="copywriting-tag">CONCEPT</div>
+            <h4 class="copywriting-title"><i class="bi bi-compass text-info me-2"></i>品牌理念 (Brand Philosophy)</h4>
+            <p class="copywriting-text">
+              【預留品牌理念文案位置】<br>
+              深海藍不僅是一種顏色，更是沉思與包容的象徵。每一本繪本是一次溫柔的對話，每一幅畫作是一段沉澱的時空，而攝影則是抓住時光流逝的魔法。
+            </p>
+          </div>
+        </div>
+
+        <!-- 文案元件 2：展覽與創作經歷 -->
+        <div class="col-md-6">
+          <div class="copywriting-box h-100">
+            <div class="copywriting-tag">EXHIBITION & MILESTONES</div>
+            <h4 class="copywriting-title"><i class="bi bi-trophy text-warning me-2"></i>經歷與展覽 (Exhibitions)</h4>
+            <ul class="list-unstyled copywriting-text mb-0">
+              <li class="mb-2"><i class="bi bi-dot text-info"></i> <strong>2026：</strong> 深海視覺繪本個展 / 藝術展覽空間</li>
+              <li class="mb-2"><i class="bi bi-dot text-info"></i> <strong>2025：</strong> 城市微光攝影聯展 / 現代美術館</li>
+              <li class="mb-2"><i class="bi bi-dot text-info"></i> <strong>2024：</strong> 原創繪本插畫套裝發行與跨界授權</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       6. 區塊四：聯絡管道與頁尾 (Contact & Footer)
+       ========================================================================== -->
+  <footer id="contact-section" class="contact-footer-section">
+    <div class="container">
+      <div class="contact-card">
+        <h2 class="h3 fw-bold mb-3">開啟跨界合作或作品諮詢</h2>
+        <p class="text-muted mb-4 max-w-600 mx-auto">
+          若您對繪本出版、畫作典藏、攝影授權或展覽合作感興趣，歡迎立即聯繫討論。
+        </p>
+
+        <!-- 快速預約按鈕 (buttoncall.svg) -->
+        <a href="#reservation-section" class="contact-btn-call">
+          <img src="icon/buttoncall.svg" alt="聯絡預約" onerror="this.style.display='none'">
+          <span>立即預約討論 (Book Now)</span>
+        </a>
+
+        <!-- 社群平台連結 -->
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" class="social-icon-circle" title="Instagram"><i
+              class="bi bi-instagram"></i></a>
+          <a href="https://behance.net" target="_blank" class="social-icon-circle" title="Behance"><i
+              class="bi bi-behance"></i></a>
+          <a href="mailto:contact@artist.com" class="social-icon-circle" title="Email"><i
+              class="bi bi-envelope"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          <span>&copy; 2026 個人品牌網站 Personal Brand Portfolio. All rights reserved.</span>
+        </div>
+        <div class="d-flex gap-3">
+          <a href="#reservation-section" class="text-muted text-decoration-none">預約時間</a>
+          <span>・</span>
+          <a href="#portfolio-section" class="text-muted text-decoration-none">作品展示</a>
+          <span>・</span>
+          <a href="#about-section" class="text-muted text-decoration-none">關於我們</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       7. Scripts: jQuery 3.7 & Bootstrap 5 Bundle CDNs
+       ========================================================================== -->
+  <!-- jQuery 3.7.1 CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- Bootstrap 5.3.2 Bundle JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Main JS -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,798 @@
+/* ==========================================================================
+   Deep Ocean Blue - Personal Brand Portfolio Stylesheet
+   Theme Color: #231D64 (Deep Ocean Blue)
+   Style: Modern, Minimalist, Mobile-First RWD
+   ========================================================================== */
+
+:root {
+  --primary-deep-blue: #231D64;
+  --secondary-dark: #161240;
+  --bg-gradient-start: #231D64;
+  --bg-gradient-end: #120e33;
+  --accent-cyan: #38b6ff;
+  --accent-gold: #f3c677;
+  --text-main: #f8f9fa;
+  --text-muted: #a3abc1;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-hover: rgba(255, 255, 255, 0.1);
+  --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Global Reset & Typography */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--primary-deep-blue);
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  color: var(--text-main);
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--secondary-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   1. Paint Brush Animation Overlay (刷漆簡短小動畫)
+   -------------------------------------------------------------------------- */
+#paintbrush-intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  background-color: var(--secondary-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+}
+
+.paintbrush-mask {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 300%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      var(--primary-deep-blue) 40%,
+      var(--accent-cyan) 50%,
+      var(--primary-deep-blue) 60%,
+      transparent 100%);
+  transform: skewX(-20deg);
+  animation: paintSweep 1.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  opacity: 0;
+  animation: fadeInText 1s ease-in-out 0.4s forwards;
+}
+
+.intro-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.intro-timer {
+  font-size: 0.95rem;
+  color: var(--accent-gold);
+  letter-spacing: 1px;
+}
+
+@keyframes paintSweep {
+  0% {
+    left: -100%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes fadeInText {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#paintbrush-intro.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   2. Navbar Header (左上 Menu 按鈕 & 右上 Logo)
+   -------------------------------------------------------------------------- */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1050;
+  padding: 1rem 1.25rem;
+  transition: var(--transition-smooth);
+}
+
+.main-header.scrolled {
+  background: rgba(35, 29, 100, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  padding: 0.75rem 1.25rem;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.nav-icon-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.nav-icon-btn:hover {
+  background: var(--glass-hover);
+  border-color: var(--accent-cyan);
+  transform: scale(1.05);
+}
+
+.nav-icon-btn img {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
+}
+
+.brand-logo-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: var(--transition-smooth);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.brand-logo-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.brand-logo-img {
+  height: 38px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+/* Offcanvas Custom Drawer */
+.custom-offcanvas {
+  background-color: var(--secondary-dark) !important;
+  color: var(--text-main) !important;
+  border-right: 1px solid var(--glass-border);
+  width: 280px !important;
+}
+
+.custom-offcanvas .btn-close {
+  filter: invert(1);
+}
+
+.offcanvas-nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 1.15rem;
+  padding: 0.85rem 1rem;
+  display: block;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-smooth);
+}
+
+.offcanvas-nav-link:hover,
+.offcanvas-nav-link.active {
+  color: var(--accent-cyan);
+  background: var(--glass-bg);
+  padding-left: 1.25rem;
+}
+
+/* Platform Dropdown / Popup Modal */
+.platform-modal-content {
+  background: rgba(22, 18, 64, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+}
+
+.platform-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: var(--text-main);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  transition: var(--transition-smooth);
+}
+
+.platform-item:hover {
+  background: var(--glass-hover);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+.platform-item i {
+  font-size: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Hero & Reservation Section (可預約時間與時段)
+   -------------------------------------------------------------------------- */
+.hero-section {
+  padding-top: 130px;
+  padding-bottom: 70px;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(56, 182, 255, 0.12);
+  border: 1px solid rgba(56, 182, 255, 0.3);
+  color: var(--accent-cyan);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  margin-bottom: 1.25rem;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #2ECC71;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #2ECC71;
+  animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(1.3);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 1.25rem;
+  color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 3.2rem;
+  }
+}
+
+.hero-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+  max-width: 600px;
+}
+
+/* Reservation Card */
+.reservation-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-subtle);
+  transition: var(--transition-smooth);
+}
+
+.reservation-card .form-label,
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.reservation-card:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.slot-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.slot-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-align: center;
+}
+
+.slot-btn:hover {
+  background: rgba(56, 182, 255, 0.15);
+  border-color: var(--accent-cyan);
+}
+
+.slot-btn.active {
+  background: var(--accent-cyan);
+  color: var(--secondary-dark);
+  border-color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.btn-book-primary {
+  background: linear-gradient(135deg, var(--accent-cyan) 0%, #2589cc 100%);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-smooth);
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-book-primary:hover {
+  box-shadow: 0 6px 20px rgba(56, 182, 255, 0.4);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   4. Section: Portfolio Showcase (作品集 1-1~1-7, 2-1~2-8, 3-1)
+   -------------------------------------------------------------------------- */
+.portfolio-section {
+  padding: 80px 0;
+  position: relative;
+}
+
+.section-tag {
+  color: var(--accent-gold);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.section-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .section-heading {
+    font-size: 2.5rem;
+  }
+}
+
+/* Filter Nav Buttons */
+.portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 2.5rem;
+}
+
+.filter-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.filter-btn:hover {
+  color: var(--text-main);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.filter-btn.active {
+  background: var(--accent-cyan);
+  color: var(--secondary-dark);
+  border-color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+/* Portfolio Card Grid */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 576px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+}
+
+.portfolio-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.card-img-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 75%;
+  /* 4:3 Aspect Ratio */
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.card-img-wrapper img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.portfolio-card:hover .card-img-wrapper img {
+  transform: scale(1.08);
+}
+
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(0deg, rgba(22, 18, 64, 0.85) 0%, rgba(22, 18, 64, 0.1) 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.25rem;
+}
+
+.portfolio-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.card-info {
+  padding: 1.25rem;
+}
+
+.card-category-badge {
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  background: rgba(56, 182, 255, 0.1);
+  border: 1px solid rgba(56, 182, 255, 0.2);
+  padding: 3px 10px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+}
+
+.card-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Lightbox Modal Styling */
+.lightbox-modal-content {
+  background: var(--secondary-dark);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+.lightbox-img-container {
+  width: 100%;
+  max-height: 70vh;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-img-container img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.lightbox-details {
+  padding: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. Section: About Us & Copywriting Components (自我簡述)
+   -------------------------------------------------------------------------- */
+.about-section {
+  padding: 90px 0;
+  background: rgba(0, 0, 0, 0.15);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.copywriting-box {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.copywriting-box:hover {
+  background: var(--glass-hover);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.copywriting-tag {
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  background: var(--primary-deep-blue);
+  border: 1px solid var(--glass-border);
+  color: var(--accent-gold);
+  font-size: 0.75rem;
+  padding: 2px 12px;
+  border-radius: 50px;
+  letter-spacing: 1px;
+}
+
+.copywriting-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--text-main);
+}
+
+.copywriting-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.artist-profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .artist-profile-card {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.profile-avatar-frame {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
+  flex-shrink: 0;
+}
+
+.profile-avatar-frame img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   6. Section: Contact & Footer (聯絡管道與頁尾)
+   -------------------------------------------------------------------------- */
+.contact-footer-section {
+  padding: 80px 0 40px 0;
+  position: relative;
+}
+
+.contact-card {
+  background: linear-gradient(135deg, rgba(56, 182, 255, 0.08) 0%, rgba(243, 198, 119, 0.08) 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.contact-btn-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--text-main);
+  color: var(--primary-deep-blue);
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+}
+
+.contact-btn-call:hover {
+  background: var(--accent-cyan);
+  color: var(--secondary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(56, 182, 255, 0.4);
+}
+
+.contact-btn-call img {
+  width: 20px;
+  height: 20px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 1.5rem;
+}
+
+.social-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: var(--transition-smooth);
+}
+
+.social-icon-circle:hover {
+  background: var(--accent-cyan);
+  color: var(--secondary-dark);
+  transform: translateY(-3px);
+  border-color: var(--accent-cyan);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--glass-border);
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
